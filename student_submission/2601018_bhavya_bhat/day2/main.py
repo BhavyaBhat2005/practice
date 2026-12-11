@@ -16,6 +16,9 @@ connection = mysql.connector.connect(
     database="FastAPI"
 )
 
+def home():
+    return {"message": "Hello"}
+
 
 @app.post("/insert")
 def insert(data: Input):
