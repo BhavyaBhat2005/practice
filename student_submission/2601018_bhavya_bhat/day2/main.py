@@ -11,13 +11,13 @@ import mysql.connector
 
 connection = mysql.connector.connect(
     host="localhost",
-    user="root",
+    user="root"
     password="",
     database="FastAPI"
 )
 
 def home():
-    return {"message": "Hello"}
+    return {"message": "hello"}
 
 
 @app.post("/insert")
@@ -36,3 +36,15 @@ def insert(data: Input):
 
     return {"message": "Data inserted successfully"}
 
+@app.get("/insert")
+def get_students():
+
+    cursor = connection.cursor(dictionary=True)
+
+    cursor.execute("SELECT * FROM students")
+
+    students = cursor.fetchall()
+
+    cursor.close()
+
+    return students
